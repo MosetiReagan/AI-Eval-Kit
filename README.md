@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/MosetiReagan/AI-Eval-Kit/actions/workflows/test.yml/badge.svg)](https://github.com/MosetiReagan/AI-Eval-Kit/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Node Version](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
+[![Node Version](https://img.shields.io/badge/node-%3E%3D20.19.0-brightgreen.svg)](https://nodejs.org/)
 
 **AI Eval Kit** is a developer-first, local-first framework for evaluating LLM applications, agents, prompts, RAG pipelines, and AI workflows using datasets, deterministic checks, LLM-as-a-judge evaluators, model comparisons, and CI/CD regression testing.
 

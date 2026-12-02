@@ -5,7 +5,7 @@ Thank you for contributing to AI Eval Kit! We welcome bug fixes, documentation i
 ## Development Workflow
 
 1. **Prerequisites:**
-   - Node.js >= 20.0.0
+   - Node.js >= 20.19.0
    - pnpm >= 9.0.0
 
 2. **Clone and Install:**

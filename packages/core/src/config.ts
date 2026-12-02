@@ -18,8 +18,8 @@ export const ProviderConfigSchema = z.object({
   temperature: z.number().min(0).max(2).optional(),
   seed: z.number().optional(),
   maxTokens: z.number().positive().optional(),
-  headers: z.record(z.string()).optional(),
-  options: z.record(z.unknown()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
+  options: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const EvaluatorConfigSchema = z.union([
@@ -27,7 +27,7 @@ export const EvaluatorConfigSchema = z.union([
   z.object({
     name: z.string(),
     weight: z.number().positive().optional(),
-    options: z.record(z.unknown()).optional(),
+    options: z.record(z.string(), z.unknown()).optional(),
   }),
 ]);
 
@@ -84,7 +84,7 @@ export const ProjectConfigSchema = z.object({
     version: z.string().optional(),
     description: z.string().optional(),
   }),
-  providers: z.record(ProviderConfigSchema).optional(),
+  providers: z.record(z.string(), ProviderConfigSchema).optional(),
   evaluations: z.array(EvaluationSpecSchema),
   regression: RegressionThresholdsSchema.optional(),
   runner: RunnerOptionsSchema.optional(),
@@ -94,7 +94,7 @@ export const ProjectConfigSchema = z.object({
       ttlMs: z.number().positive().optional(),
     })
     .optional(),
-  pricing: z.record(PricingConfigSchema).optional(),
+  pricing: z.record(z.string(), PricingConfigSchema).optional(),
 });
 
 /**
@@ -169,7 +169,7 @@ export function loadConfig(
 
   const parseResult = ProjectConfigSchema.safeParse(parsed);
   if (!parseResult.success) {
-    const formattedErrors = parseResult.error.errors
+    const formattedErrors = parseResult.error.issues
       .map((e) => `  - ${e.path.join(".") || "root"}: ${e.message}`)
       .join("\n");
     throw new ConfigurationError(

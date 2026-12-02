@@ -228,7 +228,7 @@ export async function loadDataset(
 
   const validation = DatasetSchema.safeParse(parsed);
   if (!validation.success) {
-    const errors = validation.error.errors
+    const errors = validation.error.issues
       .map((e) => `  - ${e.path.join(".")}: ${e.message}`)
       .join("\n");
     throw new InvalidDatasetError(

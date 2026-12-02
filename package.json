@@ -5,7 +5,7 @@
   "description": "Open-source evaluations, regression testing, and benchmarking for AI applications",
   "license": "MIT",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "build": "pnpm -r run build",
@@ -21,7 +21,7 @@
     "prettier": "^3.5.3",
     "tsup": "^8.4.0",
     "typescript": "^5.8.2",
-    "vitest": "^3.0.7"
+    "vitest": "^5.1.2"
   },
   "bin": {
     "ai-eval": "./apps/cli/dist/bin.js"
