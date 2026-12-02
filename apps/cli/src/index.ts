@@ -380,7 +380,9 @@ export default {
             // Node cannot import TypeScript directly, so route .ts targets
             // through tsx's loader. Plain JS keeps the native import path.
             const imported = isTypeScript
-              ? await (await import("tsx/esm/api")).tsImport(
+              ? await (
+                  await import("tsx/esm/api")
+                ).tsImport(
                   targetUrl,
                   pathToFileURL(path.join(projectDir, "index.js")).href,
                 )

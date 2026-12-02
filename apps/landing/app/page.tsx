@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Sparkles,
   ArrowRight,
@@ -30,8 +30,8 @@ import {
   UserCheck,
   Send,
   Sliders,
-  ChevronRight
-} from 'lucide-react';
+  ChevronRight,
+} from "lucide-react";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Sparkles,
@@ -59,7 +59,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Brain,
   UserCheck,
   Send,
-  Sliders
+  Sliders,
 };
 
 export default function LandingPage() {
@@ -74,45 +74,46 @@ export default function LandingPage() {
 
   const features = [
     {
-        "title": "Deterministic Test Fixtures",
-        "desc": "Assertions for exact string matches, semantic cosine similarity, JSON schema conformity, and regex patterns.",
-        "icon": "ShieldCheck"
+      title: "Deterministic Test Fixtures",
+      desc: "Assertions for exact string matches, semantic cosine similarity, JSON schema conformity, and regex patterns.",
+      icon: "ShieldCheck",
     },
     {
-        "title": "Tool Call Trajectory Auditing",
-        "desc": "Verify that agents call tools in the correct order, with valid argument schemas and without infinite execution loops.",
-        "icon": "Terminal"
+      title: "Tool Call Trajectory Auditing",
+      desc: "Verify that agents call tools in the correct order, with valid argument schemas and without infinite execution loops.",
+      icon: "Terminal",
     },
     {
-        "title": "GitHub Actions Native",
-        "desc": "Fail CI pipelines when model hallucination rates exceed thresholds or when prompt modifications introduce regressions.",
-        "icon": "CheckCircle2"
+      title: "GitHub Actions Native",
+      desc: "Fail CI pipelines when model hallucination rates exceed thresholds or when prompt modifications introduce regressions.",
+      icon: "CheckCircle2",
     },
     {
-        "title": "Synthetic Dataset Generator",
-        "desc": "Synthesize hundreds of adversarial edge cases and domain-specific challenge prompts with configurable diversity scales.",
-        "icon": "Sparkles"
-    }
-];
+      title: "Synthetic Dataset Generator",
+      desc: "Synthesize hundreds of adversarial edge cases and domain-specific challenge prompts with configurable diversity scales.",
+      icon: "Sparkles",
+    },
+  ];
   const stats = [
     {
-        "val": "100%",
-        "label": "Local & Offline"
+      val: "100%",
+      label: "Local & Offline",
     },
     {
-        "val": "0ms",
-        "label": "External Data Leakage"
+      val: "0ms",
+      label: "External Data Leakage",
     },
     {
-        "val": "<3s",
-        "label": "Fast Test Cycle"
+      val: "<3s",
+      label: "Fast Test Cycle",
     },
     {
-        "val": "CI/CD",
-        "label": "Ready via Action"
-    }
-];
-  const codeSnippet = "$ ai-eval run --config=eval.config.ts --suite=agent-safety\n\n\u2713 [PASSED] TrajectoryCheck: FileSystemTool invocation sequence (240ms)\n\u2713 [PASSED] SchemaAssert: JSON structured response matches Zod schema (180ms)\n\u2713 [PASSED] SafetyGuard: SQL injection attempt blocked by filter (195ms)\n\u2713 [PASSED] CostThreshold: Total run tokens stayed under 1,500 token limit\n\nSuite Results: 42 passed, 0 failed (Pass Rate: 100.0%) | Execution Time: 2.4s";
+      val: "CI/CD",
+      label: "Ready via Action",
+    },
+  ];
+  const codeSnippet =
+    "$ ai-eval run --config=eval.config.ts --suite=agent-safety\n\n\u2713 [PASSED] TrajectoryCheck: FileSystemTool invocation sequence (240ms)\n\u2713 [PASSED] SchemaAssert: JSON structured response matches Zod schema (180ms)\n\u2713 [PASSED] SafetyGuard: SQL injection attempt blocked by filter (195ms)\n\u2713 [PASSED] CostThreshold: Total run tokens stayed under 1,500 token limit\n\nSuite Results: 42 passed, 0 failed (Pass Rate: 100.0%) | Execution Time: 2.4s";
 
   return (
     <div className="min-h-screen bg-[#07090E] text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-300 relative overflow-hidden font-sans">
@@ -127,21 +128,37 @@ export default function LandingPage() {
               A
             </div>
             <div>
-              <span className="font-extrabold text-lg tracking-tight text-white">AI Eval Kit</span>
+              <span className="font-extrabold text-lg tracking-tight text-white">
+                AI Eval Kit
+              </span>
               <span className="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700/60">
                 100% Offline Capable
               </span>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <a href="#features" className="text-sm font-medium text-slate-400 hover:text-white transition hidden md:block">Features</a>
-            <a href="#architecture" className="text-sm font-medium text-slate-400 hover:text-white transition hidden md:block">Architecture</a>
+            <a
+              href="#features"
+              className="text-sm font-medium text-slate-400 hover:text-white transition hidden md:block"
+            >
+              Features
+            </a>
+            <a
+              href="#architecture"
+              className="text-sm font-medium text-slate-400 hover:text-white transition hidden md:block"
+            >
+              Architecture
+            </a>
             <button
               onClick={copyToClipboard}
               className="hidden sm:flex items-center gap-2 text-xs font-mono bg-slate-900 border border-slate-800 hover:border-slate-700 px-3 py-1.5 rounded-lg text-slate-300 transition"
             >
               <span>{installCmd}</span>
-              {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-slate-400" />}
+              {copied ? (
+                <Check size={14} className="text-emerald-400" />
+              ) : (
+                <Copy size={14} className="text-slate-400" />
+              )}
             </button>
             <a
               href="#demo"
@@ -159,7 +176,9 @@ export default function LandingPage() {
           <Sparkles size={14} className="text-yellow-400" />
           <span>Next-Generation Architecture</span>
           <span className="text-slate-500">•</span>
-          <span className="text-slate-400">Local-First Evaluation Suite for LLMs</span>
+          <span className="text-slate-400">
+            Local-First Evaluation Suite for LLMs
+          </span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-6">
@@ -167,13 +186,15 @@ export default function LandingPage() {
         </h1>
 
         <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
-          Run automated unit and regression tests on LLM outputs, tool calls, and agent trajectories directly from your terminal and CI/CD pipelines without sending data to third-party SaaS.
+          Run automated unit and regression tests on LLM outputs, tool calls,
+          and agent trajectories directly from your terminal and CI/CD pipelines
+          without sending data to third-party SaaS.
         </p>
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <button
-            onClick={() => alert('Launched AI Eval Kit!')}
+            onClick={() => alert("Launched AI Eval Kit!")}
             className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 text-white shadow-xl hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2"
           >
             <span>Run Test Suite</span>
@@ -185,18 +206,27 @@ export default function LandingPage() {
           >
             <Terminal size={15} className="text-indigo-400" />
             <span>{installCmd}</span>
-            {copied ? <Check size={14} className="text-emerald-400 ml-1" /> : <Copy size={14} className="text-slate-400 ml-1" />}
+            {copied ? (
+              <Check size={14} className="text-emerald-400 ml-1" />
+            ) : (
+              <Copy size={14} className="text-slate-400 ml-1" />
+            )}
           </button>
         </div>
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-slate-800/60">
-          {stats.map((s: {val: string; label: string}, idx: number) => (
-            <div key={idx} className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/50">
+          {stats.map((s: { val: string; label: string }, idx: number) => (
+            <div
+              key={idx}
+              className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/50"
+            >
               <div className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 bg-clip-text text-transparent">
                 {s.val}
               </div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">{s.label}</div>
+              <div className="text-xs text-slate-400 mt-1 font-medium">
+                {s.label}
+              </div>
             </div>
           ))}
         </div>
@@ -210,11 +240,14 @@ export default function LandingPage() {
               <div className="w-3 h-3 rounded-full bg-red-500/80" />
               <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
               <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              <span className="text-xs text-slate-400 font-mono ml-2">CLI Test Execution Output</span>
+              <span className="text-xs text-slate-400 font-mono ml-2">
+                CLI Test Execution Output
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Production Ready
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />{" "}
+                Production Ready
               </span>
             </div>
           </div>
@@ -233,26 +266,33 @@ export default function LandingPage() {
             Engineered for Production Reliability
           </h2>
           <p className="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
-            Comprehensive developer primitives designed to withstand heavy scale, adversarial inputs, and distributed execution.
+            Comprehensive developer primitives designed to withstand heavy
+            scale, adversarial inputs, and distributed execution.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {features.map((f: {title: string; desc: string; icon: string}, i: number) => {
-            const Icon = ICON_MAP[f.icon] || Sparkles;
-            return (
-              <div
-                key={i}
-                className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition group hover:shadow-xl"
-              >
-                <div className="w-11 h-11 rounded-xl bg-slate-800/60 border border-slate-700/80 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition">
-                  <Icon size={22} />
+          {features.map(
+            (f: { title: string; desc: string; icon: string }, i: number) => {
+              const Icon = ICON_MAP[f.icon] || Sparkles;
+              return (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition group hover:shadow-xl"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-slate-800/60 border border-slate-700/80 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition">
+                    <Icon size={22} />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">
+                    {f.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
+                    {f.desc}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">{f.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">{f.desc}</p>
-              </div>
-            );
-          })}
+              );
+            },
+          )}
         </div>
       </section>
 
@@ -267,20 +307,30 @@ export default function LandingPage() {
               Deterministic, Observable, and Scalable
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed mb-6">
-              Built on a foundation of strict type safety, zero unnecessary network hops, and multi-layered verification routines. Connects seamlessly with existing microservices and cloud runtimes.
+              Built on a foundation of strict type safety, zero unnecessary
+              network hops, and multi-layered verification routines. Connects
+              seamlessly with existing microservices and cloud runtimes.
             </p>
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Zero telemetry lock-in — Deploy air-gapped on bare metal or cloud.</span>
+                <span>
+                  Zero telemetry lock-in — Deploy air-gapped on bare metal or
+                  cloud.
+                </span>
               </div>
               <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Full TypeScript SDK & REST endpoints for programmatic control.</span>
+                <span>
+                  Full TypeScript SDK & REST endpoints for programmatic control.
+                </span>
               </div>
               <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>First-class Model Context Protocol (MCP) tool server integration.</span>
+                <span>
+                  First-class Model Context Protocol (MCP) tool server
+                  integration.
+                </span>
               </div>
             </div>
           </div>
@@ -295,11 +345,12 @@ export default function LandingPage() {
             Ready to integrate AI Eval Kit?
           </h2>
           <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-8">
-            Install the open-source release or launch the standalone dashboard in seconds.
+            Install the open-source release or launch the standalone dashboard
+            in seconds.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={() => alert('Launched AI Eval Kit!')}
+              onClick={() => alert("Launched AI Eval Kit!")}
               className="px-8 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 text-white shadow-xl hover:brightness-110 transition"
             >
               Get Started with AI Eval Kit
@@ -326,9 +377,15 @@ export default function LandingPage() {
             <span>© 2026. Open Source Software.</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#features" className="hover:text-slate-300 transition">Features</a>
-            <a href="#demo" className="hover:text-slate-300 transition">Interactive Demo</a>
-            <a href="#architecture" className="hover:text-slate-300 transition">Architecture</a>
+            <a href="#features" className="hover:text-slate-300 transition">
+              Features
+            </a>
+            <a href="#demo" className="hover:text-slate-300 transition">
+              Interactive Demo
+            </a>
+            <a href="#architecture" className="hover:text-slate-300 transition">
+              Architecture
+            </a>
           </div>
         </div>
       </footer>
