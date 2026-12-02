@@ -2,7 +2,7 @@
 
 > Open-source evaluations, regression testing, and benchmarking for AI applications.
 
-[![CI](https://github.com/reagan/ai-eval-kit/actions/workflows/test.yml/badge.svg)](https://github.com/reagan/ai-eval-kit/actions/workflows/test.yml)
+[![CI](https://github.com/MosetiReagan/AI-Eval-Kit/actions/workflows/test.yml/badge.svg)](https://github.com/MosetiReagan/AI-Eval-Kit/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node Version](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
 
