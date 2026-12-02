@@ -7,3 +7,8 @@ coverage/
 .DS_Store
 .env
 .env.local
+
+# Next.js generated output
+.next/
+next-env.d.ts
+*.tsbuildinfo
