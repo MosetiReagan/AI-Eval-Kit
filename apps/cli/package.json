@@ -19,7 +19,7 @@
     "@ai-eval/providers": "workspace:*",
     "@ai-eval/reporters": "workspace:*",
     "ai-eval-kit": "workspace:*",
-    "commander": "^13.1.0",
+    "commander": "^15.1.0",
     "picocolors": "^1.1.1",
     "tsx": "^4.19.2",
     "yaml": "^2.7.0",
